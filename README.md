@@ -16,7 +16,7 @@ public/index.html      startskärm, spelplan, overlay
 public/app.js          ordbank + motor (ren kod) + UI  – verify.mjs läser kärnan
 public/styles.css
 public/ljud/           77 mp3 + lines.js (text -> fil) + rosten.js (spelare)
-public/bild/           72 Twemoji-SVG + bilder.js (emoji -> fil)
+public/bild/           Twemoji-SVG + bord/kudde/tacke.svg (egna) + bilder.js (emoji -> fil)
 public/kort.png        kortbild 1200x900 (nivå 2)
 verify.mjs             node verify.mjs  -> 0 fel
 tools/genljud.mjs      bygger om mp3 + lines.js (kräver SHIPHOLM_API_KEY)
@@ -41,4 +41,4 @@ och exporteras till `window.__ordejakt` för test. `verify.mjs` kör blocket i N
 utan DOM och prövar ordbank, blandning, klickmappning och hela rundor med felsvar.
 
 Bilderna i `public/bild/` är Twemoji (Twitter/X), CC-BY 4.0 – se
-`public/bild/LICENSE.md`.
+`public/bild/LICENSE.md`; bord, kudde och täcke är egna bilder i samma stil.

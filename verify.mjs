@@ -272,7 +272,7 @@ if (existsSync(bildPath)) {
 const bildSaknas = [];
 for (let niva = 1; niva <= 3; niva++) {
   for (const w of G.ordlista(niva)) {
-    const fil = BILD[w.e];
+    const fil = w.b || BILD[w.e];
     if (!fil) { bildSaknas.push(w.o + " (" + w.e + ")"); continue; }
     const full = join(HÄR, "public", fil);
     if (!existsSync(full) || statSync(full).size < 200) bildSaknas.push(w.o);

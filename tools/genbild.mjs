@@ -15,7 +15,8 @@ const start = src.indexOf("/* ==== KÄRNA");
 const slut = src.indexOf("/* ==== SLUT PÅ KÄRNAN");
 const G = new Function(src.slice(src.indexOf("\n", start), slut) + " return { ORDBANK };")();
 
-const emojis = [...new Set(Object.values(G.ORDBANK).flat().map((w) => w.e))];
+// Ord med en egen bild (b: bord, kudde, täcke – ingen emoji visar dem) hämtar ingen Twemoji.
+const emojis = [...new Set(Object.values(G.ORDBANK).flat().filter((w) => !w.b).map((w) => w.e))];
 const kandidater = (e) => {
   const punkter = [...e].map((c) => c.codePointAt(0).toString(16));
   const utan = punkter.filter((p) => p !== "fe0f");

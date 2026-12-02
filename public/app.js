@@ -18,7 +18,7 @@
       { o: "gräs", e: "🌿" }, { o: "sten", e: "🪨" }, { o: "sand", e: "🏖️" },
       { o: "tält", e: "⛺" }, { o: "bröd", e: "🍞" }, { o: "kaka", e: "🍪" },
       { o: "kopp", e: "☕" }, { o: "sked", e: "🥄" }, { o: "kniv", e: "🔪" },
-      { o: "stol", e: "🪑" }, { o: "bord", e: "🍽️" }, { o: "säng", e: "🛏️" }
+      { o: "stol", e: "🪑" }, { o: "bord", e: "🍽️", b: "bild/bord.svg" }, { o: "säng", e: "🛏️" }
     ],
     5: [
       { o: "fågel", e: "🐦" }, { o: "mjölk", e: "🥛" }, { o: "äpple", e: "🍎" },
@@ -28,7 +28,7 @@
       { o: "byxor", e: "👖" }, { o: "tröja", e: "👕" }, { o: "jacka", e: "🧥" },
       { o: "mössa", e: "🧢" }, { o: "vante", e: "🧤" }, { o: "cykel", e: "🚲" },
       { o: "mamma", e: "👩" }, { o: "pappa", e: "👨" }, { o: "skola", e: "🏫" },
-      { o: "kudde", e: "🛌" }, { o: "täcke", e: "🛏️" }, { o: "kvast", e: "🧹" }
+      { o: "kudde", e: "🛌", b: "bild/kudde.svg" }, { o: "täcke", e: "🛏️", b: "bild/tacke.svg" }, { o: "kvast", e: "🧹" }
     ],
     6: [
       { o: "klocka", e: "⏰" }, { o: "socker", e: "🍬" }, { o: "vatten", e: "💧" },
@@ -88,7 +88,7 @@
     kvar = blanda(kvar.slice());
     for (i = 0; i < RUNDA_LANGD && i < kvar.length; i++) {
       w = kvar[i];
-      valda.push({ ord: w.o, emoji: w.e, brickor: blandaOrd(w.o) });
+      valda.push({ ord: w.o, emoji: w.e, bild: w.b, brickor: blandaOrd(w.o) });
     }
     return valda;
   }
@@ -330,9 +330,10 @@
     elBrickor.innerHTML = s;
   }
 
-  /* Bilden är en Twemoji-SVG; saknas filen visas emojiversionen i text. */
+  /* Bilden är en Twemoji-SVG (eller ordets egen bild, b, där ingen emoji passar);
+     saknas filen visas emojiversionen i text. */
   function visaBild(it) {
-    var fil = (window.__BILD || {})[it.emoji];
+    var fil = it.bild || (window.__BILD || {})[it.emoji];
     if (fil) {
       elBild.src = fil;
       elBild.hidden = false;
