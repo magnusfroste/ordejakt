@@ -19,7 +19,7 @@ public/ljud/           77 mp3 + lines.js (text -> fil) + rosten.js (spelare)
 public/bild/           72 Twemoji-SVG + bilder.js (emoji -> fil)
 public/kort.png        kortbild 1200x900 (nivå 2)
 verify.mjs             node verify.mjs  -> 0 fel
-tools/genljud.mjs      bygger om mp3 + lines.js (kräver edge-tts)
+tools/genljud.mjs      bygger om mp3 + lines.js (kräver SHIPHOLM_API_KEY)
 tools/genbild.mjs      hämtar Twemoji-SVG + bilder.js
 tools/playtest.mjs     spelar appen i headless Chromium via CDP
 Dockerfile             nginx:1.27-alpine, port 8080
@@ -32,7 +32,7 @@ deploy/nginx.conf
 node verify.mjs
 python3 -m http.server 8123 --directory public     # lokal förhandskontroll
 node tools/playtest.mjs http://127.0.0.1:8123/ --shot /tmp/niva2.png
-node tools/genljud.mjs                             # edge-tts sv-SE-SofieNeural
+node tools/genljud.mjs                             # Shipholms röst omni
 node tools/genbild.mjs                             # Twemoji 15.0.3 (CC-BY 4.0)
 ```
 
